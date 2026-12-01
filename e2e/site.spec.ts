@@ -56,6 +56,15 @@ test('baixar todas: zip no computador, sequência no celular', async ({ page }, 
   }
 });
 
+test('pastas do Bônus (trancadas) vêm depois das liberadas', async ({ page }) => {
+  await page.goto('/');
+  await expect(page.locator('.tiles').first()).toBeVisible();
+  for (const grid of await page.locator('.tiles').all()) {
+    const locked = await grid.locator('.tile:not(.is-bonus)').evaluateAll((els) => els.map((e) => e.classList.contains('is-locked')));
+    expect(locked.indexOf(true) === -1 || !locked.slice(locked.indexOf(true)).includes(false)).toBe(true);
+  }
+});
+
 test('baixar todas também em pasta que só tem subpastas', async ({ page }) => {
   await page.goto('/#/c/grupo-integracao');
   await expect(page.getByRole('button', { name: /Baixar todas \(\d+ músicas\)/ })).toBeVisible();

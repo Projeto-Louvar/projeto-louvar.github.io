@@ -52,7 +52,9 @@ export function bonusTile(idx: CatalogIndex, locked: boolean): HTMLElement | nul
 
 /** Grade de cartões. "extra" (o cartão do Bônus) entra como 4º cartão (fecha a grade 2×2 no celular). */
 export function tileGrid(idx: CatalogIndex, cols: Collection[], extra: HTMLElement | null = null): HTMLElement {
-  const tiles = cols.map((c) => {
+  // pastas trancadas (Bônus) sempre depois das liberadas, mantendo a ordem do Drive em cada grupo
+  const ordered = [...cols.filter((c) => !idx.isLocked(c.id)), ...cols.filter((c) => idx.isLocked(c.id))];
+  const tiles = ordered.map((c) => {
     const locked = idx.isLocked(c.id);
     return h('a', { class: locked ? 'tile is-locked' : 'tile', href: hrefFor({ name: 'collection', id: c.id }) },
       h('span', { class: 'tile-media' }, coverImage(idx, c.id, 'tile-img'), locked ? lockBadge() : null),
