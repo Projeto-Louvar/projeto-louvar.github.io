@@ -104,5 +104,19 @@ jobs:
       - uses: actions/upload-pages-artifact@v3
         with:
           path: dist
-      - id: deployment
+      # O GitHub às vezes ainda não "enxerga" o pacote logo após o envio ("No artifacts named github-pages"):
+      # espera um pouco antes de publicar e, se falhar mesmo assim, tenta de novo no mesmo job.
+      - name: Espera o pacote do site ficar disponível
+        run: sleep 20
+      - id: first
         uses: actions/deploy-pages@v4
+        continue-on-error: true
+      - name: Espera antes de tentar de novo
+        if: steps.first.outcome == 'failure'
+        run: sleep 60
+      - id: retry
+        if: steps.first.outcome == 'failure'
+        uses: actions/deploy-pages@v4
+      - id: deployment
+        name: Endereço publicado
+        run: echo "page_url=${{ steps.first.outputs.page_url || steps.retry.outputs.page_url }}" >> "$GITHUB_OUTPUT"
