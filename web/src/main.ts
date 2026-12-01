@@ -53,7 +53,8 @@ async function boot(): Promise<void> {
   };
   window.addEventListener('hashchange', render);
   render();
-  mountInstallSheet(install, platform);
+  // instalar no celular é do Bônus: a janela de convite só aparece na versão completa
+  if (FULL_EDITION) mountInstallSheet(install, platform);
 
   if ('serviceWorker' in navigator && import.meta.env.PROD) {
     navigator.serviceWorker.register('./sw.js', { updateViaCache: 'none' }).catch(() => undefined);

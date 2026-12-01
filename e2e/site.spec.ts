@@ -56,6 +56,11 @@ test('baixar todas: zip no computador, sequência no celular', async ({ page }, 
   }
 });
 
+test('baixar todas também em pasta que só tem subpastas', async ({ page }) => {
+  await page.goto('/#/c/grupo-integracao');
+  await expect(page.getByRole('button', { name: /Baixar todas \(\d+ músicas\)/ })).toBeVisible();
+});
+
 test('busca ignora acentos', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('searchbox', { name: 'Buscar música' }).fill('hino vitoria');
@@ -130,9 +135,22 @@ test('página de créditos lista o autor de cada foto', async ({ page }) => {
 });
 
 test.describe('instalar no celular', () => {
-  test('primeiro acesso: janela sobe de baixo; "Agora não" fecha e é lembrado', async ({ browser }) => {
+  test('versão grátis: instalar é do Bônus (sem janela de convite, página mostra como liberar)', async ({ browser }) => {
     const { ctx, page } = await freshPhone(browser);
     await page.goto('/');
+    await expect(page.getByRole('heading', { level: 1, name: 'Projeto Louvar' })).toBeVisible();
+    await page.waitForTimeout(1600);
+    await expect(page.getByRole('dialog')).toBeHidden();
+    await page.getByRole('link', { name: /Instalar no celular · Bônus/ }).click();
+    await expect(page.getByText('Essa opção faz parte do Bônus')).toBeVisible();
+    await expect(page.locator('.locked-panel')).toBeVisible();
+    await expect(page.locator('.steps')).toHaveCount(0);
+    await ctx.close();
+  });
+
+  test('primeiro acesso: janela sobe de baixo; "Agora não" fecha e é lembrado', async ({ browser }) => {
+    const { ctx, page } = await freshPhone(browser);
+    await page.goto('/completa-teste/');
     const sheet = page.getByRole('dialog', { name: 'Instale o Louvar no celular' });
     await expect(sheet).toBeVisible();
     // espera a animação de subida terminar antes de medir
@@ -152,7 +170,7 @@ test.describe('instalar no celular', () => {
 
   test('janela: "Instalar" sem convite do navegador leva ao passo a passo', async ({ browser }) => {
     const { ctx, page } = await freshPhone(browser);
-    await page.goto('/');
+    await page.goto('/completa-teste/');
     await page.getByRole('dialog').getByRole('button', { name: 'Instalar' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Instalar no celular' })).toBeVisible();
     await expect(page.locator('.steps').first()).toContainText('Instalar app');
@@ -162,7 +180,7 @@ test.describe('instalar no celular', () => {
 
   test('janela: com o convite do Chrome, instala e confirma', async ({ browser }) => {
     const { ctx, page } = await freshPhone(browser);
-    await page.goto('/');
+    await page.goto('/completa-teste/');
     await page.evaluate(() => {
       const e = Object.assign(new Event('beforeinstallprompt', { cancelable: true }), {
         prompt: () => { (window as unknown as { asked: boolean }).asked = true; return Promise.resolve(); },
@@ -186,7 +204,7 @@ test.describe('instalar no celular', () => {
     });
     const page = await ctx.newPage();
     await page.route('**/catalog.json', (route) => route.fulfill({ path: 'e2e/fixtures/catalog.json' }));
-    await page.goto('/#/instalar');
+    await page.goto('/completa-teste/#/instalar');
     await expect(page.locator('.steps').first()).toContainText('Adicionar à Tela de Início');
     await expect(page.getByText('Tem um celular Android?')).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(390);
@@ -195,7 +213,7 @@ test.describe('instalar no celular', () => {
 
   test('computador: sem aviso; a página explica abrir no celular', async ({ page }, info) => {
     test.skip(info.project.name !== 'computador', 'só no computador');
-    await page.goto('/');
+    await page.goto('/completa-teste/');
     await expect(page.getByRole('heading', { level: 1, name: 'Projeto Louvar' })).toBeVisible();
     await page.waitForTimeout(1600);
     await expect(page.getByRole('dialog')).toBeHidden();
@@ -205,7 +223,7 @@ test.describe('instalar no celular', () => {
 
   test('sem rolagem horizontal em 360px na página de instalar', async ({ page }) => {
     await page.setViewportSize({ width: 360, height: 740 });
-    await page.goto('/#/instalar');
+    await page.goto('/completa-teste/#/instalar');
     await expect(page.getByRole('heading', { level: 1, name: 'Instalar no celular' })).toBeVisible();
     expect(await page.evaluate(() => document.documentElement.scrollWidth)).toBeLessThanOrEqual(360);
   });

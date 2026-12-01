@@ -34,13 +34,23 @@ export function renderHome(ctx: Ctx): HTMLElement {
         h('h2', {}, s.title),
         // o Bônus entra como mais um cartão da primeira seção, para aparecer logo na primeira tela
         tileGrid(ctx.idx, s.collections, i === 0 ? bonusTile(ctx.idx, !FULL_EDITION) : null))),
-    h('p', { class: 'site-foot' }, h('a', { class: 'btn', href: hrefFor({ name: 'install' }) }, 'Instalar no celular')),
+    h('p', { class: 'site-foot' }, FULL_EDITION
+      ? h('a', { class: 'btn', href: hrefFor({ name: 'install' }) }, 'Instalar no celular')
+      : h('a', { class: 'btn', href: hrefFor({ name: 'install' }) }, '🔒 Instalar no celular · Bônus')),
     // Exigência das licenças das fotos (CC BY / BY-SA): indicar onde estão os autores
     h('p', { class: 'photo-note' }, 'Fotos das capas: Wikimedia Commons, licenças Creative Commons. Autores em projeto-louvar.github.io/#/creditos'),
   );
 }
 
 export function renderInstall(ctx: Ctx): HTMLElement {
+  if (!FULL_EDITION) {
+    return page(
+      backLink(hrefFor({ name: 'home' })),
+      h('h1', { tabindex: '-1' }, 'Instalar no celular'),
+      h('p', { class: 'note' }, 'Com o Louvar instalado, ele fica com um ícone na tela do celular, igual a um aplicativo. Essa opção faz parte do Bônus.'),
+      unlockPanel(),
+    );
+  }
   return page(
     backLink(hrefFor({ name: 'home' })),
     h('h1', { tabindex: '-1' }, 'Instalar no celular'),
@@ -87,7 +97,8 @@ export function renderCollection(ctx: Ctx, id: string): HTMLElement {
             ? h('button', { class: 'btn btn-primary btn-big', type: 'button', onclick: () => ctx.player.playQueue(tracks, 0) }, '▶ Tocar tudo')
             : null,
           shuffleButton(ctx, id, !tracks.length),
-          tracks.length ? downloadAll(ctx, c, tracks) : null)
+          // baixar em qualquer etapa: pasta só com subpastas baixa tudo o que está dentro (sem repetir)
+          downloadAll(ctx, tracks.length ? c.zipUrls : [], tracks.length ? tracks : ctx.idx.allTracksUnder(id)))
       : null,
     kids.length
       ? h('section', { class: 'section' }, tracks.length ? h('h2', {}, 'Coleções') : null, tileGrid(ctx.idx, kids))
@@ -110,10 +121,10 @@ export function renderBonus(ctx: Ctx): HTMLElement {
         // total de músicas do bônus (sem repetir) + quantos são lançamentos exclusivos
         h('p', {}, [countLabel(ctx.idx.bonusCount()),
           exclusive ? `${exclusive} lançamento${exclusive === 1 ? '' : 's'} exclusivo${exclusive === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ')))),
-    h('p', { class: 'bonus-intro' }, 'Playlists prontas para cada momento do dia + lançamentos exclusivos.'),
+    h('p', { class: 'bonus-intro' }, 'Playlists prontas para cada momento do dia + lançamentos exclusivos + o Louvar instalado no celular, como um aplicativo.'),
     locked
       ? unlockPanel()
-      : h('div', { class: 'actions' }, shuffleButton(ctx, () => ctx.idx.bonusTracks(), true)),
+      : h('div', { class: 'actions' }, shuffleButton(ctx, () => ctx.idx.bonusTracks(), true), downloadAll(ctx, [], ctx.idx.bonusTracks())),
     cols.length ? h('section', { class: 'section' }, h('h2', {}, locked ? 'O que vem no bônus' : 'Coleções'), tileGrid(ctx.idx, cols)) : null,
   );
 }
@@ -155,7 +166,7 @@ function unlockPanel(): HTMLElement {
   const pix = PIX ? pixBox(PIX) : null;
   return h('section', { class: 'locked-panel' },
     h('h2', {}, 'Conteúdo bônus'),
-    h('p', {}, 'Playlists prontas para cada momento do dia + lançamentos exclusivos, liberados depois do pagamento.'),
+    h('p', {}, 'Playlists prontas para cada momento do dia + lançamentos exclusivos + o Louvar instalado no celular, liberados depois do pagamento.'),
     h('ol', { class: 'unlock-steps' },
       step(1, h('p', {}, prices ? 'Escolha um valor:' : 'Faça o pagamento.'), prices),
       pix ? step(2, h('p', {}, 'Faça o Pix para esta chave:'), pix) : null,

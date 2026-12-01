@@ -114,15 +114,17 @@ function lockedRow(t: Track, n: number): HTMLElement {
     h('a', { class: 'btn btn-small btn-unlock', href: hrefFor({ name: 'bonus' }), 'aria-label': `Ver como liberar ${t.title}` }, 'Ver como liberar'));
 }
 
-export function downloadAll(ctx: Ctx, c: Collection, tracks: Track[]): HTMLElement {
-  const mode = collectionDownloadMode(ctx.platform, c.zipUrls.length > 0);
+export function downloadAll(ctx: Ctx, zipUrls: string[], all: Track[]): HTMLElement | null {
+  const tracks = all.filter((t) => t.url && !ctx.idx.isLockedTrack(t)); // só o que dá para baixar nesta versão
+  if (!tracks.length) return null;
+  const mode = collectionDownloadMode(ctx.platform, zipUrls.length > 0);
   if (mode === 'none') {
     return h('p', { class: 'note' }, 'No iPhone, baixe uma música por vez no botão “Baixar”.');
   }
   if (mode === 'zip') {
-    return h('div', { class: 'zip-links' }, ...c.zipUrls.map((url, i) =>
+    return h('div', { class: 'zip-links' }, ...zipUrls.map((url, i) =>
       h('a', { class: 'btn btn-big', href: url, download: '' },
-        c.zipUrls.length === 1 ? '⬇ Baixar todas (.zip)' : `⬇ Baixar parte ${i + 1} de ${c.zipUrls.length} (.zip)`)));
+        zipUrls.length === 1 ? '⬇ Baixar todas (.zip)' : `⬇ Baixar parte ${i + 1} de ${zipUrls.length} (.zip)`)));
   }
   const status = h('p', { class: 'note', role: 'status', 'aria-live': 'polite' });
   const button: HTMLButtonElement = h('button', {
@@ -141,6 +143,6 @@ export function downloadAll(ctx: Ctx, c: Collection, tracks: Track[]): HTMLEleme
         button.disabled = false;
       }
     },
-  }, '⬇ Baixar todas');
+  }, `⬇ Baixar todas (${countLabel(tracks.length)})`);
   return h('div', { class: 'download-all' }, button, status);
 }
