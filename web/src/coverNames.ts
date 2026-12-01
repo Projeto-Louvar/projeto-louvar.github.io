@@ -16,6 +16,8 @@ export const COVER_BY_NAME: Record<string, string> = {
   'Mais Ouvidas': '10. As mais tocadas',
   'Top 100 Nacional': 'Gospel',
   'Top 100 Internacional': 'Gospel Hits Internacionais 01',
+  'Top Nacional': 'Gospel', // nome mostrado no site (sem o "100")
+  'Top Internacional': 'Gospel Hits Internacionais 01',
   'Cassiane': 'Cassiane',
   'Jair Pires': 'Jair Pires',
   'Denise': 'Denise',

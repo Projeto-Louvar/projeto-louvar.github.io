@@ -12,7 +12,11 @@ export const songKey = (t: Track) => t.songId ?? t.md5;
 export const BONUS_TITLE = 'Bônus';
 
 // Ajustes de nome feitos no site, sem precisar renomear a pasta no Drive
-const RENAMES: [RegExp, string][] = [[/lan[cç]amentos 2026/i, 'Lançamentos 2027']];
+const RENAMES: [RegExp, string][] = [
+  [/lan[cç]amentos 2026/i, 'Lançamentos 2027'],
+  // "Top 100" prometeria 100 músicas; sem repetições as pastas têm menos
+  [/\btop\s*\d+\s+/i, 'Top '],
+];
 
 /** Nome para mostrar: tira prefixos de organização do Drive ("Bônus 1 - ", "Louvores - ") e aplica RENAMES. */
 export function displayName(name: string): string {

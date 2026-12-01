@@ -98,6 +98,8 @@ describe('seções: biblioteca e bônus', () => {
     expect(displayName('Louvores - Biblioteca Completa')).toBe('Biblioteca Completa');
     expect(displayName('Louvor & Adoração')).toBe('Louvor & Adoração');
     expect(displayName('Bônus 2 - Lançamentos 2026')).toBe('Lançamentos 2027');
+    expect(displayName('Top 100 Nacional')).toBe('Top Nacional');
+    expect(displayName('Top 100 Internacional')).toBe('Top Internacional');
     expect(displayName('9. Lançamentos 2026')).toBe('9. Lançamentos 2027');
   });
 });
