@@ -2,7 +2,7 @@ import type { CatalogIndex } from './catalogIndex';
 import { COVER_BY_NAME, normName } from './coverNames';
 import coverData from './coverData.json';
 
-export interface Cover { file: string; name: string; artist: string; license: string; page: string }
+export interface Cover { file: string; name: string; artist: string; license: string; page: string; person?: boolean }
 export type CoverMap = Record<string, Cover>;
 
 const defaultCovers = coverData as CoverMap;
@@ -40,7 +40,7 @@ export function coverFor(idx: CatalogIndex, id: string, covers: CoverMap = defau
   if (bare.length < 2) return inherited;
   const taken = new Set([inherited?.file, ...siblings.map((s) => ownCover(covers, s)?.file)]);
   const pool = [...new Map(Object.values(covers).map((v) => [v.file, v])).values()]
-    .filter((v) => !taken.has(v.file) && !NOT_IN_POOL.test(v.name))
+    .filter((v) => !taken.has(v.file) && !v.person && !NOT_IN_POOL.test(v.name)) // foto de cantor fica só na pasta dele
     .sort((a, b) => a.file.localeCompare(b.file));
   if (!pool.length) return inherited;
   const i = bare.findIndex((s) => s.id === c.id);

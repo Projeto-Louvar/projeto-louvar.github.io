@@ -42,6 +42,9 @@ describe('coverFor', () => {
     expect(got).not.toContain('covers/C.webp');
     expect(got).not.toContain('covers/c4.webp');
     expect(coverFor(ix, 'c1', cv)!.file).toBe(got[0]); // sempre a mesma
+    // foto de cantor fica só na pasta dele: nunca vai para o sorteio
+    const comPessoa: CoverMap = { ...cv, X: { ...f('X'), person: true }, Y: { ...f('Y'), person: true } };
+    expect(['c1', 'c2', 'c3'].map((k) => coverFor(ix, k, comPessoa)!.file).some((x) => x === 'covers/X.webp' || x === 'covers/Y.webp')).toBe(false);
   });
   it('devolve null quando nenhum ancestral tem foto ou a coleção não existe', () => {
     expect(coverFor(idx, 'R', covers)).toBeNull();

@@ -282,10 +282,10 @@
   {
     "id": "1G_FclQQKAHADRTJ98ARjUWTf4MWWQtkf",
     "name": "As Melhores Antigas Gospel",
-    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Radio_Selena_B210.JPG/960px-Radio_Selena_B210.JPG",
-    "artist": "Ivan2010",
-    "license": "CC BY-SA 3.0",
-    "page": "https://commons.wikimedia.org/wiki/File:Radio_Selena_B210.JPG"
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/0c/Hands_raised_church_worship_background.jpg/960px-Hands_raised_church_worship_background.jpg",
+    "artist": "Brian A. Petersen",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Hands_raised_church_worship_background.jpg"
   },
   {
     "id": "1VO4Z88SBz2Ipv0kIY1aBhuN7Nv2o7YLa",
@@ -422,5 +422,213 @@
     "artist": "kallerna",
     "license": "CC BY-SA 3.0",
     "page": "https://commons.wikimedia.org/wiki/File:Sparkler_3.JPG"
+  },
+  {
+    "id": "19jEuk-Hsa29oLnAodinIsymPwMYtyH0h",
+    "name": "Adhemar De Campos",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/8c/Adhemar_de_Campos_em_2010_na_expo_crist%C3%A3.jpg/960px-Adhemar_de_Campos_em_2010_na_expo_crist%C3%A3.jpg",
+    "artist": "Ronaldo Maciel",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Adhemar_de_Campos_em_2010_na_expo_crist%C3%A3.jpg",
+    "person": true
+  },
+  {
+    "id": "15x2ayOQ6_YAzI2hsrmPrAr1hmUrxAVGz",
+    "name": "Aline Barros",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2016_Aline_Barros_%28cropped%29.jpg/960px-2016_Aline_Barros_%28cropped%29.jpg",
+    "artist": "Renato  Cipriano",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2016_Aline_Barros_(cropped).jpg",
+    "person": true
+  },
+  {
+    "id": "1XjPMW-QpwIZan9KPAs8O_TxAUjrZNuGE",
+    "name": "Anderson Freire",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b9/Anderson_Freire_no_Programa_Raul_Gil_em_2018.png",
+    "artist": "Vovô Raul Gil",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Anderson_Freire_no_Programa_Raul_Gil_em_2018.png",
+    "person": true
+  },
+  {
+    "id": "1FFYdCTmHu-75gyk5vRPDHNofBsPQ6L-d",
+    "name": "Bruna Karla",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/70/Bruna_Karla_2019.jpg",
+    "artist": "Portal Arts News TV",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Bruna_Karla_2019.jpg",
+    "person": true
+  },
+  {
+    "id": "1Chn8Frtc1xfEM_b7DaKjQ17xPL4il0vU",
+    "name": "Cassiane",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/e/e1/Cantora_Gospel_Cassiane.jpg",
+    "artist": "Magno Dos Santos",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cantora_Gospel_Cassiane.jpg",
+    "person": true
+  },
+  {
+    "id": "10_ouNOYihioX562Fa17rKV6qHNmhtV_P",
+    "name": "Daniela Araujo",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/cd/Daniela_Ara%C3%BAjo_%28born_1984%29_in_the_video_%27Boas_Novas_no_Ar_-_Daniela_Ara%C3%BAjo_-14-02-2017%27.png",
+    "artist": "Boas Novas",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Daniela_Ara%C3%BAjo_(born_1984)_in_the_video_%27Boas_Novas_no_Ar_-_Daniela_Ara%C3%BAjo_-14-02-2017%27.png",
+    "person": true
+  },
+  {
+    "id": "12pZCZDxP-gsTYXGndsWRNTBJG4Makdss",
+    "name": "David Quinlan",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/bb/David_Quinlan_%28Cropped%29.jpg",
+    "artist": "Magno Dos Santos",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:David_Quinlan_(Cropped).jpg",
+    "person": true
+  },
+  {
+    "id": "1CUc8Xpd8IyDV-eKPk_nK1nQ3dRcBlAlp",
+    "name": "Diante do Trono",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/1/11/Diante_do_Trono_-_Grava%C3%A7%C3%A3o_Creio.jpg",
+    "artist": "Portal Diante do Trono",
+    "license": "CC BY-SA 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Diante_do_Trono_-_Grava%C3%A7%C3%A3o_Creio.jpg",
+    "person": true
+  },
+  {
+    "id": "1b4rqQTkqP9WQPMw-FBiWYZt6lwNEBbcI",
+    "name": "DJ PV",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fc/Alterna_Olinda_2023_-_03_%28cropped%29.jpg/960px-Alterna_Olinda_2023_-_03_%28cropped%29.jpg",
+    "artist": "Prefeitura de Olinda",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Alterna_Olinda_2023_-_03_(cropped).jpg",
+    "person": true
+  },
+  {
+    "id": "1UMy02Ue5xGDV1UrfwS47WmmnuVWcF2r-",
+    "name": "Eyshila",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/9/9b/Eyshila_Oliveira_Santos_%28born_1972%29_in_the_video_%27Eyshila_canta_Deus_Fiel%27.png",
+    "artist": "Raul Gil Oficial",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Eyshila_Oliveira_Santos_(born_1972)_in_the_video_%27Eyshila_canta_Deus_Fiel%27.png",
+    "person": true
+  },
+  {
+    "id": "1AYvQklYJJshkzQiMukKPavI0vyAR6Hxm",
+    "name": "Fernanda Brum",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/2/25/Cantora_evang%C3%A9lica_Fernanda_Brum_%28cropped%29.jpg",
+    "artist": "Magno Dos Santos",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cantora_evang%C3%A9lica_Fernanda_Brum_(cropped).jpg",
+    "person": true
+  },
+  {
+    "id": "1mZqbVl_zL0mk9vFljom8_VenpZJd0CrY",
+    "name": "Fernandinho",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/75/Fernandinho_cantando_em_um_Show.JPG",
+    "artist": "Vitor",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Fernandinho_cantando_em_um_Show.JPG",
+    "person": true
+  },
+  {
+    "id": "1OaF-kBZzlaiXqdIGFZBhrPAdYgk29zRc",
+    "name": "Gabriela Rocha",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/0/02/Festival_Alterna_Olinda_2020_-_41_%28cropped%29.jpg/960px-Festival_Alterna_Olinda_2020_-_41_%28cropped%29.jpg",
+    "artist": "Prefeitura de Olinda",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Festival_Alterna_Olinda_2020_-_41_(cropped).jpg",
+    "person": true
+  },
+  {
+    "id": "1pyVtzKroumJln-h6FZVnLnaICFjG43Ib",
+    "name": "Isadora Pompeo",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/b/b4/Isadora_Pompeo-2018.png",
+    "artist": "AGITO MAIS - TVA",
+    "license": "CC BY 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Isadora_Pompeo-2018.png",
+    "person": true,
+    "position": "north"
+  },
+  {
+    "id": "1VCxgK9_CoIpVh2DD43Jv7sDCzOxV29v7",
+    "name": "Kleber Lucas",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/6/65/Cantor_Evang%C3%A9lico_Kleber_Lucas.jpg",
+    "artist": "Magno Dos Santos",
+    "license": "CC BY-SA 3.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cantor_Evang%C3%A9lico_Kleber_Lucas.jpg",
+    "person": true
+  },
+  {
+    "id": "1m5t_VQyf30D6_7RpujLVhxO79U403CI2",
+    "name": "Lauriete",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/7/7a/2018-05-23_Lauriete_01.JPG",
+    "artist": "Senado Federal",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2018-05-23_Lauriete_01.JPG",
+    "person": true
+  },
+  {
+    "id": "1lmsbqfAFUPLTzDbC18Q3tIAVJo5HSSHJ",
+    "name": "Leonardo Gonçalves",
+    "thumb": "https://upload.wikimedia.org/wikipedia/commons/c/c3/Leonardo_Gon%C3%A7alves_-_Melodia_-_Abril_2015.jpg",
+    "artist": "radiomelodia97",
+    "license": "CC BY 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Leonardo_Gon%C3%A7alves_-_Melodia_-_Abril_2015.jpg",
+    "person": true
+  },
+  {
+    "id": "1C1LK-PnaQf99GyFfr5LvFM_pEg8ZQPXr",
+    "name": "Nívea Soares",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5b/2025-12-06_F%C3%89stival_Ara%C3%A7atuba%2C_114.jpg/960px-2025-12-06_F%C3%89stival_Ara%C3%A7atuba%2C_114.jpg",
+    "artist": "amigosdaarte",
+    "license": "Public domain",
+    "page": "https://commons.wikimedia.org/wiki/File:2025-12-06_F%C3%89stival_Ara%C3%A7atuba,_114.jpg",
+    "person": true
+  },
+  {
+    "id": "1Hhofp54ymdmCC8fY7f6d_Nm_MqqjQtk6",
+    "name": "Paulo Cesar Baruk",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/14/PC_Baruk_Portugal_outubro_2023.jpg/960px-PC_Baruk_Portugal_outubro_2023.jpg",
+    "artist": "Tintazul",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:PC_Baruk_Portugal_outubro_2023.jpg",
+    "person": true
+  },
+  {
+    "id": "16NjSyOWNYLceWuTIKGj0Q9usR4qXlNiu",
+    "name": "Renascer Praise",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/49/Renascer_Praise_23.jpg/960px-Renascer_Praise_23.jpg",
+    "artist": "Vinícius Pereira de Almeida",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Renascer_Praise_23.jpg",
+    "person": true
+  },
+  {
+    "id": "1K23o4Eg9Jvy-VtnUYIJ7-KYLGXSEIGcK",
+    "name": "Shirley Carvalhaes",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f4/Shirley_Carvalhaes.jpg/960px-Shirley_Carvalhaes.jpg",
+    "artist": "Editorgospel",
+    "license": "CC0",
+    "page": "https://commons.wikimedia.org/wiki/File:Shirley_Carvalhaes.jpg",
+    "person": true
+  },
+  {
+    "id": "17ExYTYfD2RKY7CGecAM__NCq6qpGZWp4",
+    "name": "Thalles Roberto",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Cantor_Thalles_Roberto_da_Silva.jpg/960px-Cantor_Thalles_Roberto_da_Silva.jpg",
+    "artist": "Galeria PhD",
+    "license": "CC BY 2.0",
+    "page": "https://commons.wikimedia.org/wiki/File:Cantor_Thalles_Roberto_da_Silva.jpg",
+    "person": true
+  },
+  {
+    "id": "14uP-sLfxomHi3_z9P-uxb59fqR24DDSb",
+    "name": "Aline Barros",
+    "thumb": "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/fa/2016_Aline_Barros_%28cropped%29.jpg/960px-2016_Aline_Barros_%28cropped%29.jpg",
+    "artist": "Renato  Cipriano",
+    "license": "CC BY-SA 4.0",
+    "page": "https://commons.wikimedia.org/wiki/File:2016_Aline_Barros_(cropped).jpg",
+    "person": true
   }
 ]
