@@ -1,4 +1,4 @@
-export const countLabel = (n: number): string => (n === 1 ? '1 música' : `${n} músicas`);
+export const countLabel = (n: number): string => (n === 1 ? '1 música' : `${n.toLocaleString('pt-BR')} músicas`);
 
 export function formatTime(sec: number): string {
   const s = Number.isFinite(sec) && sec > 0 ? Math.floor(sec) : 0;

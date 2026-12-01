@@ -107,8 +107,9 @@ export function renderBonus(ctx: Ctx): HTMLElement {
       cover ? (locked ? h('span', { class: 'col-media' }, coverImage(ctx.idx, cover.id, 'col-img'), lockBadge()) : coverImage(ctx.idx, cover.id, 'col-img')) : null,
       h('div', { class: 'col-title' },
         h('h1', { tabindex: '-1' }, 'Bônus'),
-        // só o número de lançamentos exclusivos (sem repetições e sem o que também é grátis)
-        exclusive ? h('p', {}, `${exclusive} lançamento${exclusive === 1 ? '' : 's'} exclusivo${exclusive === 1 ? '' : 's'}`) : null)),
+        // total de músicas do bônus (sem repetir) + quantos são lançamentos exclusivos
+        h('p', {}, [countLabel(ctx.idx.bonusCount()),
+          exclusive ? `${exclusive} lançamento${exclusive === 1 ? '' : 's'} exclusivo${exclusive === 1 ? '' : 's'}` : ''].filter(Boolean).join(' · ')))),
     h('p', { class: 'bonus-intro' }, 'Playlists prontas para cada momento do dia + lançamentos exclusivos.'),
     locked
       ? unlockPanel()

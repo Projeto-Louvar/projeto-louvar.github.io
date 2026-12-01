@@ -274,7 +274,9 @@ test.describe('bônus: versão pública e versão completa', () => {
     const leaked = (pub.tracks as F[]).filter((t) => isFree(t) && exclusiveMd5.has(t.md5) && !/infantis/i.test(colName.get(t.collectionId) ?? ''));
     expect(leaked).toEqual([]);
     // nenhuma faixa grátis TOCA um arquivo que só existe em coleção trancada
-    const md5OfFile = new Map((full.tracks as F[]).filter((t) => t.srcUrl || t.url).map((t) => [t.srcUrl || t.url, t.md5]));
+    // dono de cada arquivo = a faixa cujo arquivo PRÓPRIO é ele (srcUrl); "url" pode apontar para a cópia canônica de outra
+    const ownFile = (t: F) => (t.srcUrl !== undefined ? t.srcUrl : t.url);
+    const md5OfFile = new Map((full.tracks as F[]).filter((t) => ownFile(t)).map((t) => [ownFile(t), t.md5]));
     const freeMd5 = new Set((full.tracks as F[]).filter(isFree).map((t) => t.md5));
     const playsLocked = (pub.tracks as F[]).filter((t) => isFree(t) && t.url && md5OfFile.has(t.url) && !freeMd5.has(md5OfFile.get(t.url)!));
     expect(playsLocked).toEqual([]);
