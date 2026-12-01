@@ -28,6 +28,21 @@ describe('coverFor', () => {
     expect(coverFor(idx, 'A2', covers)?.file).toBe('covers/A.webp');
     expect(coverFor(idx, 'B', covers)?.file).toBe('covers/S.webp');
   });
+  it('várias irmãs sem foto (cantores, volumes) recebem fotos diferentes entre si e da pasta de cima', () => {
+    const cat: Catalog = {
+      generatedAt: '', rootId: 'R', tracks: [],
+      collections: [col('R', null, ['C', 'X', 'Y', 'Z']), col('C', 'R', ['c1', 'c2', 'c3', 'c4']), col('X', 'R'), col('Y', 'R'), col('Z', 'R'),
+        col('c1', 'C'), col('c2', 'C'), col('c3', 'C'), col('c4', 'C')],
+    };
+    const ix = new CatalogIndex(cat);
+    const f = (k: string) => ({ file: `covers/${k}.webp`, name: k, artist: '', license: 'CC0', page: '' });
+    const cv: CoverMap = { C: f('C'), c4: f('c4'), X: f('X'), Y: f('Y'), Z: f('Z') };
+    const got = ['c1', 'c2', 'c3'].map((k) => coverFor(ix, k, cv)!.file);
+    expect(new Set(got).size).toBe(3);
+    expect(got).not.toContain('covers/C.webp');
+    expect(got).not.toContain('covers/c4.webp');
+    expect(coverFor(ix, 'c1', cv)!.file).toBe(got[0]); // sempre a mesma
+  });
   it('devolve null quando nenhum ancestral tem foto ou a coleção não existe', () => {
     expect(coverFor(idx, 'R', covers)).toBeNull();
     expect(coverFor(idx, 'nao-existe', covers)).toBeNull();

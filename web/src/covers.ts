@@ -14,13 +14,37 @@ for (const [folder, owner] of Object.entries(COVER_BY_NAME)) {
   if (cover) byName.set(normName(folder), cover);
 }
 
-/** Foto da coleção (pelo id ou pelo nome da pasta) ou, se ela não tiver, a do ancestral mais próximo. */
+const ownCover = (covers: CoverMap, c: { id: string; name: string }): Cover | undefined =>
+  covers[c.id] ?? (covers === defaultCovers ? byName.get(normName(c.name)) : undefined);
+
+// fotos que não entram no sorteio: as do bônus (levam o selo "Bônus") e as infantis
+const NOT_IN_POOL = /lan[cç]amentos?|organizada por momento|para cada momento|b[oô]nus|infantis/i;
+
+const hashOf =(s: string) => [...s].reduce((h, ch) => (h * 31 + ch.charCodeAt(0)) >>> 0, 7);
+
+/**
+ * Foto da coleção (pelo id ou pelo nome da pasta). Sem foto própria, herda a do ancestral mais próximo,
+ * EXCETO quando há várias irmãs sem foto (os cantores, os "Vol."): aí cada uma recebe uma foto diferente
+ * do acervo de fotos, para a grade não ficar com a mesma imagem repetida.
+ */
 export function coverFor(idx: CatalogIndex, id: string, covers: CoverMap = defaultCovers): Cover | null {
-  for (let c = idx.collection(id); c; c = c.parentId ? idx.collection(c.parentId) : undefined) {
-    const hit = covers[c.id] ?? (covers === defaultCovers ? byName.get(normName(c.name)) : undefined);
-    if (hit) return hit;
-  }
-  return null;
+  const c = idx.collection(id);
+  if (!c) return null;
+  const own = ownCover(covers, c);
+  if (own) return own;
+  const parent = c.parentId ? idx.collection(c.parentId) : undefined;
+  if (!parent) return null;
+  const inherited = coverFor(idx, parent.id, covers);
+  const siblings = parent.childIds.map((k) => idx.collection(k)).filter((s): s is NonNullable<typeof s> => !!s);
+  const bare = siblings.filter((s) => !ownCover(covers, s));
+  if (bare.length < 2) return inherited;
+  const taken = new Set([inherited?.file, ...siblings.map((s) => ownCover(covers, s)?.file)]);
+  const pool = [...new Map(Object.values(covers).map((v) => [v.file, v])).values()]
+    .filter((v) => !taken.has(v.file) && !NOT_IN_POOL.test(v.name))
+    .sort((a, b) => a.file.localeCompare(b.file));
+  if (!pool.length) return inherited;
+  const i = bare.findIndex((s) => s.id === c.id);
+  return pool[(hashOf(parent.id) + i) % pool.length];
 }
 
 export interface Credit { collection: string; artist: string; license: string; page: string }
