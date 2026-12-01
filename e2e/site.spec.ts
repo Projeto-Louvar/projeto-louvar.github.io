@@ -320,11 +320,9 @@ test('tocar aleatório: em coleção com subpastas embaralha tudo o que está de
   await expect(bar.locator('.pb-title')).not.toBeEmpty();
 });
 
-test('cartão do Bônus aparece na primeira tela do celular', async ({ page }, info) => {
-  test.skip(info.project.name !== 'celular', 'só no celular');
+test('cartão do Bônus é o último da primeira seção', async ({ page }) => {
   await page.goto('/');
-  const box = await page.getByRole('link', { name: /^Bônus/ }).boundingBox();
-  expect(box!.y).toBeLessThan(page.viewportSize()!.height);
+  await expect(page.locator('.tiles').first().locator('.tile').last()).toHaveClass(/is-bonus/);
 });
 
 test('versão completa: página do Bônus libera e toca aleatório', async ({ page }) => {

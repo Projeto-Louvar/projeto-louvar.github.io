@@ -32,7 +32,7 @@ export function renderHome(ctx: Ctx): HTMLElement {
     ...ctx.idx.homeSections().map((s, i) =>
       h('section', { class: 'section' },
         h('h2', {}, s.title),
-        // o Bônus entra como mais um cartão da primeira seção, para aparecer logo na primeira tela
+        // o Bônus entra como o último cartão da primeira seção (Louvores)
         tileGrid(ctx.idx, s.collections, i === 0 ? bonusTile(ctx.idx, !FULL_EDITION) : null))),
     h('p', { class: 'site-foot' }, FULL_EDITION
       ? h('a', { class: 'btn', href: hrefFor({ name: 'install' }) }, 'Instalar no celular')
