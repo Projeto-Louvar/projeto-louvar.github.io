@@ -168,7 +168,7 @@ function unlockPanel(): HTMLElement {
     h('h2', {}, 'Conteúdo bônus'),
     h('p', {}, 'Playlists prontas para cada momento do dia + lançamentos exclusivos + o Louvar instalado no celular, liberados depois do pagamento.'),
     h('ol', { class: 'unlock-steps' },
-      step(1, h('p', {}, prices ? 'Escolha um valor:' : 'Faça o pagamento.'), prices),
+      step(1, h('p', {}, PRICES.length > 1 ? 'Escolha um valor:' : prices ? 'Valor:' : 'Faça o pagamento.'), prices),
       pix ? step(2, h('p', {}, 'Faça o Pix para esta chave:'), pix) : null,
       step(pix ? 3 : 2, h('p', {}, 'Envie o comprovante pelo WhatsApp.'),
         WHATSAPP_URL
