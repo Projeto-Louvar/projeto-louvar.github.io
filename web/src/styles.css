@@ -107,6 +107,7 @@ h2 { font-family: var(--display); font-weight: 700; font-size: 1.4rem; margin: 3
 }
 .price-icon { grid-area: icon; font-size: 1.5rem; }
 .price-value { grid-area: value; font-weight: 700; font-size: 1.15rem; color: var(--accent); }
+.price-was { margin-right: 8px; font-weight: 400; font-size: 1rem; color: var(--muted); }
 .price-label { grid-area: label; font-size: 0.9rem; color: var(--muted); }
 .pix { padding: 14px; border: 2px solid var(--accent); border-radius: var(--radius); background: var(--surface); display: grid; gap: 6px; justify-items: start; }
 .pix p { margin: 0; }

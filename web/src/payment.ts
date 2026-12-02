@@ -1,12 +1,14 @@
 // Dados de pagamento do bônus. Ficam nas variáveis do repositório (GitHub → Settings → Variables),
 // para trocar valor ou chave sem mexer no código.
-export interface PriceOption { icon: string; value: string; label: string }
+export interface PriceOption { icon: string; was: string; value: string; label: string }
 
 /** "💛 R$12,90 — valor base" (uma opção por linha) → { icon, value, label }. */
 export function parsePrices(text: string): PriceOption[] {
   return text.split(/\r?\n|\|/).map((l) => l.trim()).filter(Boolean).map((line) => {
-    const m = line.match(/^(\S*?)\s*(R\$\s*[\d.,]+)\s*[—–-]?\s*(.*)$/u);
-    return m ? { icon: m[1], value: m[2].replace(/R\$\s*/, 'R$ '), label: m[3] } : { icon: '', value: line, label: '' };
+    // "🎉 ~R$ 29,90~ R$ 12,90 — texto": o valor entre ~ aparece riscado (preço antigo).
+    const m = line.match(/^(\S*?)\s*(?:~\s*(R\$\s*[\d.,]+)\s*~\s*)?(R\$\s*[\d.,]+)\s*[—–-]?\s*(.*)$/u);
+    const brl = (v: string) => v.replace(/R\$\s*/, 'R$ ');
+    return m ? { icon: m[1], was: m[2] ? brl(m[2]) : '', value: brl(m[3]), label: m[4] } : { icon: '', was: '', value: line, label: '' };
   });
 }
 

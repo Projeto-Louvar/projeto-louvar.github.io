@@ -160,7 +160,9 @@ function unlockPanel(): HTMLElement {
     ? h('ul', { class: 'prices' }, ...PRICES.map((p) =>
         h('li', { class: 'price' },
           p.icon ? h('span', { class: 'price-icon', 'aria-hidden': 'true' }, p.icon) : null,
-          h('span', { class: 'price-value' }, p.value),
+          h('span', { class: 'price-value' },
+            p.was ? h('s', { class: 'price-was' }, p.was) : null,
+            p.value),
           p.label ? h('span', { class: 'price-label' }, p.label) : null)))
     : null;
   const pix = PIX ? pixBox(PIX) : null;
