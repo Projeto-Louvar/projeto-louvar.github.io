@@ -36,7 +36,7 @@ export function renderHome(ctx: Ctx): HTMLElement {
         tileGrid(ctx.idx, s.collections, i === 0 ? bonusTile(ctx.idx, !FULL_EDITION) : null))),
     h('p', { class: 'site-foot' }, FULL_EDITION
       ? h('a', { class: 'btn', href: hrefFor({ name: 'install' }) }, 'Instalar no celular')
-      : h('a', { class: 'btn', href: hrefFor({ name: 'install' }) }, '🔒 Instalar no celular · Bônus')),
+      : h('a', { class: 'btn', href: hrefFor({ name: 'install' }) }, '🎁 Instalar no celular · Bônus do apoiador')),
     // Exigência das licenças das fotos (CC BY / BY-SA): indicar onde estão os autores
     h('p', { class: 'photo-note' }, 'Fotos das capas: Wikimedia Commons, licenças Creative Commons. Autores em projeto-louvar.github.io/#/creditos'),
   );
@@ -47,7 +47,7 @@ export function renderInstall(ctx: Ctx): HTMLElement {
     return page(
       backLink(hrefFor({ name: 'home' })),
       h('h1', { tabindex: '-1' }, 'Instalar no celular'),
-      h('p', { class: 'note' }, 'Com o Louvar instalado, ele fica com um ícone na tela do celular, igual a um aplicativo. Essa opção faz parte do Bônus.'),
+      h('p', { class: 'note' }, 'Com o Louvar instalado, ele fica com um ícone na tela do celular, igual a um aplicativo. Essa opção faz parte do Bônus do apoiador, o presente de quem contribui com o projeto.'),
       unlockPanel(),
     );
   }
@@ -152,7 +152,7 @@ function renderLocked(ctx: Ctx, id: string, back: string | null): HTMLElement {
   );
 }
 
-/** Como liberar o bônus: escolher o valor, fazer o Pix, mandar o comprovante no WhatsApp, receber o link completo. */
+/** Como ganhar o bônus do apoiador: escolher o valor, fazer o Pix, mandar o comprovante no WhatsApp, receber o link completo. */
 function unlockPanel(): HTMLElement {
   const step = (n: number, ...body: (Node | string | null)[]) =>
     h('li', { class: 'unlock-step' }, h('span', { class: 'step-num', 'aria-hidden': 'true' }, String(n)), h('div', { class: 'unlock-body' }, ...body));
@@ -167,16 +167,16 @@ function unlockPanel(): HTMLElement {
     : null;
   const pix = PIX ? pixBox(PIX) : null;
   return h('section', { class: 'locked-panel' },
-    h('h2', {}, 'Conteúdo bônus'),
-    h('p', {}, 'Playlists prontas para cada momento do dia + lançamentos exclusivos + o Louvar instalado no celular, liberados depois do pagamento.'),
+    h('h2', {}, 'Bônus do apoiador'),
+    h('p', {}, 'Quem contribui com o Projeto Louvar ganha de presente: playlists prontas para cada momento do dia + lançamentos exclusivos + o Louvar instalado no celular.'),
     h('ol', { class: 'unlock-steps' },
-      step(1, h('p', {}, PRICES.length > 1 ? 'Escolha um valor:' : prices ? 'Valor:' : 'Faça o pagamento.'), prices),
+      step(1, h('p', {}, PRICES.length > 1 ? 'Escolha o valor da contribuição:' : prices ? 'Valor da contribuição:' : 'Faça sua contribuição.'), prices),
       pix ? step(2, h('p', {}, 'Faça o Pix para esta chave:'), pix) : null,
       step(pix ? 3 : 2, h('p', {}, 'Envie o comprovante pelo WhatsApp.'),
         WHATSAPP_URL
           ? h('a', { class: 'btn btn-primary btn-big', href: WHATSAPP_URL, target: '_blank', rel: 'noopener' }, 'Enviar comprovante pelo WhatsApp')
           : h('p', { class: 'note' }, 'Fale com quem enviou o link do Projeto Louvar.')),
-      step(pix ? 4 : 3, h('p', {}, 'Você recebe um link novo, com tudo liberado.'))));
+      step(pix ? 4 : 3, h('p', {}, 'Você recebe de presente um link novo, com todo o bônus.'))));
 }
 
 function pixBox(pix: NonNullable<typeof PIX>): HTMLElement {

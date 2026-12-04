@@ -150,8 +150,8 @@ test.describe('instalar no celular', () => {
     await expect(page.getByRole('heading', { level: 1, name: 'Projeto Louvar' })).toBeVisible();
     await page.waitForTimeout(1600);
     await expect(page.getByRole('dialog')).toBeHidden();
-    await page.getByRole('link', { name: /Instalar no celular · Bônus/ }).click();
-    await expect(page.getByText('Essa opção faz parte do Bônus')).toBeVisible();
+    await page.getByRole('link', { name: /Instalar no celular · Bônus do apoiador/ }).click();
+    await expect(page.getByText('Essa opção faz parte do Bônus do apoiador')).toBeVisible();
     await expect(page.locator('.locked-panel')).toBeVisible();
     await expect(page.locator('.steps')).toHaveCount(0);
     await ctx.close();
@@ -252,29 +252,29 @@ test.describe('bônus: versão pública e versão completa', () => {
   test('versão pública: lançamentos aparecem trancados e não tocam', async ({ page }) => {
     await page.goto('/');
     const bonus = page.getByRole('link', { name: /^Bônus/ });
-    await expect(bonus).toContainText('bloqueado');
+    await expect(bonus).toContainText('para apoiadores');
     await bonus.click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bônus' })).toBeVisible();
     await expect(page.getByText('Envie o comprovante pelo WhatsApp.')).toBeVisible();
     const tile = page.getByRole('link', { name: /^Lançamentos 2027/ });
-    await expect(tile).toContainText('bloqueado');
+    await expect(tile).toContainText('para apoiadores');
     await tile.click();
     await expect(page.getByRole('heading', { level: 1, name: 'Lançamentos 2027' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Conteúdo bônus' })).toBeVisible();
+    await expect(page.getByRole('heading', { level: 2, name: 'Bônus do apoiador' })).toBeVisible();
     await expect(page.getByText('Envie o comprovante pelo WhatsApp.')).toBeVisible();
     await expect(page.getByRole('button', { name: /^Tocar/ })).toHaveCount(0);
     // na busca, a música do bônus aparece trancada, com o caminho para liberar
     await page.goto('/#/busca?q=louvor novo');
     await expect(page.locator('.track.is-locked .track-title')).toHaveText('Louvor Novo');
     await expect(page.getByRole('button', { name: 'Tocar Louvor Novo' })).toHaveCount(0);
-    await page.getByRole('link', { name: 'Ver como liberar Louvor Novo' }).click();
+    await page.getByRole('link', { name: 'Ver como ganhar Louvor Novo' }).click();
     await expect(page.getByRole('heading', { level: 1, name: 'Bônus' })).toBeVisible();
   });
 
   test('versão completa (endereço secreto): lançamentos tocam normalmente', async ({ page }) => {
     await page.goto('/completa-teste/#/c/lancamentos');
     await expect(page.getByRole('heading', { level: 1, name: 'Lançamentos 2027' })).toBeVisible();
-    await expect(page.getByRole('heading', { level: 2, name: 'Conteúdo bônus' })).toHaveCount(0);
+    await expect(page.getByRole('heading', { level: 2, name: 'Bônus do apoiador' })).toHaveCount(0);
     await page.getByRole('button', { name: 'Tocar Louvor Novo' }).click();
     await expect(page.getByRole('region', { name: 'Tocador' }).locator('.pb-title')).toHaveText('Louvor Novo');
   });
@@ -328,7 +328,7 @@ test('cartão do Bônus é o último da primeira seção', async ({ page }) => {
 test('versão completa: página do Bônus libera e toca aleatório', async ({ page }) => {
   await page.goto('/completa-teste/#/bonus');
   await expect(page.getByRole('heading', { level: 1, name: 'Bônus' })).toBeVisible();
-  await expect(page.getByRole('heading', { level: 2, name: 'Conteúdo bônus' })).toHaveCount(0);
+  await expect(page.getByRole('heading', { level: 2, name: 'Bônus do apoiador' })).toHaveCount(0);
   await page.getByRole('button', { name: 'Tocar aleatório' }).click();
   await expect(page.getByRole('region', { name: 'Tocador' }).locator('.pb-title')).toHaveText('Louvor Novo');
 });

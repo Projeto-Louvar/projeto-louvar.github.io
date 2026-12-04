@@ -31,11 +31,11 @@ export function coverImage(idx: CatalogIndex, id: string, cls: string): HTMLElem
 }
 
 export function lockBadge(): HTMLElement {
-  const b = h('span', { class: 'lock-badge', 'aria-hidden': 'true' }); // o texto "bloqueado" já informa
-  b.innerHTML = LOCK_SVG + '<span>Bônus</span>';
+  const b = h('span', { class: 'lock-badge', 'aria-hidden': 'true' }); // o texto "para apoiadores" já informa
+  b.innerHTML = GIFT_SVG + '<span>Bônus</span>';
   return b;
 }
-const LOCK_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>';
+const GIFT_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>';
 
 /** Cartão único do Bônus, encaixado na grade da biblioteca. Trancado na versão grátis. */
 export function bonusTile(idx: CatalogIndex, locked: boolean): HTMLElement | null {
@@ -47,7 +47,7 @@ export function bonusTile(idx: CatalogIndex, locked: boolean): HTMLElement | nul
     h('span', { class: 'tile-media' }, coverImage(idx, cover.id, 'tile-img'), locked ? lockBadge() : null),
     h('span', { class: 'tile-body' },
       h('span', { class: 'tile-name' }, 'Bônus'),
-      h('span', { class: 'tile-count' }, locked ? `${count} · bloqueado` : count)));
+      h('span', { class: 'tile-count' }, locked ? `${count} · para apoiadores` : count)));
 }
 
 /** Grade de cartões. "extra" (o cartão do Bônus) entra por último, depois de todas as pastas. */
@@ -60,7 +60,7 @@ export function tileGrid(idx: CatalogIndex, cols: Collection[], extra: HTMLEleme
       h('span', { class: 'tile-media' }, coverImage(idx, c.id, 'tile-img'), locked ? lockBadge() : null),
       h('span', { class: 'tile-body' },
         h('span', { class: 'tile-name' }, c.name),
-        h('span', { class: 'tile-count' }, locked ? `${countLabel(idx.totalTracks(c.id))} · bloqueado` : countLabel(idx.totalTracks(c.id)))));
+        h('span', { class: 'tile-count' }, locked ? `${countLabel(idx.totalTracks(c.id))} · para apoiadores` : countLabel(idx.totalTracks(c.id)))));
   });
   if (extra) tiles.push(extra as HTMLAnchorElement);
   return h('div', { class: 'tiles' }, ...tiles);
@@ -100,20 +100,20 @@ function playlistsBox(ctx: Ctx, t: Track): HTMLElement | null {
   return h('details', { class: 'in-playlists' },
     h('summary', { class: 'btn btn-small' }, label),
     h('div', { class: 'in-playlists-list' }, ...cols.map((c) =>
-      h('a', { class: 'btn btn-small', href: hrefFor({ name: 'collection', id: c.id }) }, ctx.idx.isLocked(c.id) ? `🔒 ${c.name}` : c.name))));
+      h('a', { class: 'btn btn-small', href: hrefFor({ name: 'collection', id: c.id }) }, ctx.idx.isLocked(c.id) ? `🎁 ${c.name}` : c.name))));
 }
 
-/** Música do bônus na busca da versão grátis: nome, cadeado e botão para ver como liberar. */
+/** Música do bônus na busca da versão grátis: nome, presente e botão para ver como ganhar. */
 function lockedRow(t: Track, n: number): HTMLElement {
   const lock = h('span', { class: 'track-lock', 'aria-hidden': 'true' });
-  lock.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>';
+  lock.innerHTML = '<svg viewBox="0 0 24 24"><path fill="currentColor" d="M20 6h-2.18c.11-.31.18-.65.18-1 0-1.66-1.34-3-3-3-1.05 0-1.96.54-2.5 1.35l-.5.67-.5-.68C10.96 2.54 10.05 2 9 2 7.34 2 6 3.34 6 5c0 .35.07.69.18 1H4c-1.11 0-1.99.89-1.99 2L2 19c0 1.11.89 2 2 2h16c1.11 0 2-.89 2-2V8c0-1.11-.89-2-2-2zm-5-2c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zM9 4c.55 0 1 .45 1 1s-.45 1-1 1-1-.45-1-1 .45-1 1-1zm11 15H4v-2h16v2zm0-5H4V8h5.08L7 10.83 8.62 12 11 8.76l1-1.36 1 1.36L15.38 12 17 10.83 14.92 8H20v6z"/></svg>';
   return h('li', { class: 'track is-locked' },
     h('div', { class: 'track-play' },
       h('span', { class: 'track-num', 'aria-hidden': 'true' }, n),
       h('span', { class: 'track-text' },
         h('span', { class: 'track-title' }, lock, t.title),
-        h('span', { class: 'track-artist' }, t.artist ? `${t.artist} · No Bônus` : 'No Bônus'))),
-    h('a', { class: 'btn btn-small btn-unlock', href: hrefFor({ name: 'bonus' }), 'aria-label': `Ver como liberar ${t.title}` }, 'Ver como liberar'));
+        h('span', { class: 'track-artist' }, t.artist ? `${t.artist} · Bônus do apoiador` : 'Bônus do apoiador'))),
+    h('a', { class: 'btn btn-small btn-unlock', href: hrefFor({ name: 'bonus' }), 'aria-label': `Ver como ganhar ${t.title}` }, 'Ver como ganhar'));
 }
 
 export function downloadAll(ctx: Ctx, zipUrls: string[], all: Track[]): HTMLElement | null {
